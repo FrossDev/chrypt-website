@@ -561,18 +561,7 @@ a:hover { color: var(--mint); }
     radial-gradient(ellipse at 78% 55%, rgba(43,90,155,.16), transparent 42%),
     #0a1120;
 }
-.showcase-inner { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(28px, 6vw, 72px); }
-.showcase-copy h2 { margin: 16px 0; font-size: clamp(2rem, 4.5vw, 3.35rem); line-height: 1.08; letter-spacing: -.06em; }
-.showcase-copy h2 span { color: var(--mint); }
-.showcase-copy p { max-width: 390px; color: var(--muted); }
 .text-link { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; text-decoration: none; }
-.showcase-image {
-  display: block;
-  width: 100%;
-  border: 1px solid rgba(142,162,255,.2);
-  border-radius: 16px;
-  box-shadow: 0 22px 60px rgba(0,0,0,.38), 0 0 36px rgba(0,158,255,.08);
-}
 .page-hero {
   background:
     radial-gradient(ellipse at 86% 5%, rgba(72,91,166,.22), transparent 38%),
@@ -599,8 +588,6 @@ a:hover { color: var(--mint); }
 @media (max-width: 800px) {
   .hero-inner { grid-template-columns: 1fr; }
   .hero-visual { width: min(100%, 600px); margin-inline: auto; }
-  .showcase-inner { grid-template-columns: 1fr; }
-  .showcase-copy { max-width: 600px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav-links a::after, .card, .hero-visual { transition: none; transform: none; }
@@ -609,18 +596,32 @@ a:hover { color: var(--mint); }
 .showcase-heading h2 { margin: 16px 0; font-size: clamp(2rem, 4.5vw, 3.35rem); line-height: 1.08; letter-spacing: -.06em; }
 .showcase-heading h2 span { color: var(--mint); }
 .showcase-heading p { max-width: 440px; color: var(--muted); }
-.showcase-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.showcase-card {
-  overflow: hidden;
-  margin: 0;
-  border: 1px solid rgba(142,162,255,.2);
-  border-radius: 16px;
-  background: rgba(18,27,47,.86);
-  box-shadow: 0 22px 60px rgba(0,0,0,.3);
+.showcase-gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+.showcase-art { position: relative; width: 100%; isolation: isolate; }
+.showcase-art::before {
+  position: absolute;
+  z-index: 0;
+  inset: 8% 3%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(25,120,224,.2), transparent 70%);
+  content: "";
+  filter: blur(38px);
+  opacity: .65;
 }
-.showcase-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #070c17; }
-.showcase-card figcaption { padding: 13px 16px; color: var(--muted); font-size: .84rem; }
-.showcase-card figcaption a { margin-left: 5px; font-weight: 700; text-decoration: none; }
+.showcase-art img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.26);
+  transition: transform 500ms cubic-bezier(.2,.75,.25,1), box-shadow 500ms ease;
+}
+.showcase-art:hover img {
+  transform: translateY(-3px);
+  box-shadow: 0 30px 78px rgba(0,0,0,.34), 0 0 38px rgba(38,133,255,.11);
+}
 .showcase-link { margin-top: 22px; }
 @media (max-width: 650px) {
   .showcase-gallery { grid-template-columns: 1fr; }
@@ -633,9 +634,7 @@ a:hover { color: var(--mint); }
 }
 .hero-visual { padding: 11px; }
 .hero-visual img { border-radius: 13px; }
-.showcase-gallery { gap: 24px; }
-.showcase-card { border-radius: 18px; }
-.showcase-card img { aspect-ratio: 16 / 9; }
+.showcase-gallery { gap: clamp(42px, 7vw, 82px); }
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; }
   .hero-visual { width: min(100%, 850px); }
@@ -645,4 +644,33 @@ a:hover { color: var(--mint); }
 }
 @media (max-width: 600px) {
   .wrap { width: min(100% - 32px, 1240px); }
+}
+.has-scroll-reveal .scroll-reveal {
+  opacity: 0;
+  filter: blur(3px);
+  transform: translate3d(0, 34px, 0) scale(.99);
+  transition:
+    opacity 650ms ease,
+    filter 650ms ease,
+    transform 700ms cubic-bezier(.2, .75, .25, 1);
+  will-change: opacity, transform, filter;
+}
+.has-scroll-reveal .scroll-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+.has-scroll-reveal .grid > .scroll-reveal:nth-child(2) { transition-delay: 90ms; }
+.has-scroll-reveal .grid > .scroll-reveal:nth-child(3) { transition-delay: 180ms; }
+.has-scroll-reveal .showcase-art:nth-child(2) { transition-delay: 120ms; }
+@media (prefers-reduced-motion: reduce) {
+  .has-scroll-reveal .scroll-reveal,
+  .has-scroll-reveal .scroll-reveal.is-visible {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
 }
