@@ -625,3 +625,24 @@ a:hover { color: var(--mint); }
 @media (max-width: 650px) {
   .showcase-gallery { grid-template-columns: 1fr; }
 }
+/* Give the supplied artwork more room without sacrificing responsive fit. */
+.wrap { width: min(1240px, calc(100% - 48px)); }
+.hero-inner {
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: clamp(28px, 4vw, 56px);
+}
+.hero-visual { padding: 11px; }
+.hero-visual img { border-radius: 13px; }
+.showcase-gallery { gap: 24px; }
+.showcase-card { border-radius: 18px; }
+.showcase-card img { aspect-ratio: 16 / 9; }
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { width: min(100%, 850px); }
+}
+@media (max-width: 760px) {
+  .showcase-gallery { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .wrap { width: min(100% - 32px, 1240px); }
+}
