@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chrypt privacy policy: how the browser extension processes content and stores settings locally.">
+  <meta name="theme-color" content="#10182a">
+  <title>Privacy Policy — Chrypt</title>
+  <link rel="icon" href="icon48.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-mark" src="icon48.png" alt=""><span>Chrypt</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="eyebrow" style="color:#5263bd">Privacy</div>
+        <h1>Privacy policy</h1>
+        <p>This policy describes data handling in the Chrypt browser extension and this informational website.</p>
+      </div>
+    </section>
+    <article class="prose wrap">
+      <p class="updated"><strong>Effective date:</strong> December 10, 2026</p>
+      <p>Chrypt is designed to perform enChryption and deChryption locally in your browser. The extension does not operate an account system or a Chrypt backend, and it does not send the text, files, or passphrases you process to a Chrypt-operated server.</p>
+
+      <h2>Information processed by the extension</h2>
+      <ul>
+        <li><strong>Text and files you choose:</strong> processed in the browser when you use an extension action. Text may be passed between the extension’s content script and its service worker to perform cryptographic operations. It is not transmitted to Chrypt servers.</li>
+        <li><strong>Passphrases:</strong> used in memory to derive encryption keys. Chrypt does not intentionally save passphrases. If you choose “Remember on this page,” the content script keeps the passphrase in memory for that page; a page reload clears it.</li>
+        <li><strong>Settings:</strong> preferences such as history, retention, passphrase remembering, and other options are stored with <code>chrome.storage.local</code>.</li>
+        <li><strong>History:</strong> if enabled, deChrypted text is saved in local extension storage in readable form so you can revisit it. The extension supports retention controls and clearing history. Do not enable this if plaintext history is not acceptable on your device.</li>
+        <li><strong>Usage counters:</strong> local counters may record counts of successful text/file enChryption and deChryption actions and a last-used timestamp. They are not sent to Chrypt.</li>
+      </ul>
+
+      <h2>Gmail</h2>
+      <p>When used on Gmail, Chrypt adds controls to compose and read views. The compose action enChrypts the subject and message body before the user sends them; it does not enChrypt attachments. The read action detects Chrypt-formatted text and can deChrypt the subject and body in place after the user enters a passphrase. This processing takes place in the browser and uses the extension’s granted page access.</p>
+
+      <h2>Permissions and page access</h2>
+      <p>The extension requests access to all websites so its user-invoked selection actions can work on pages you choose, and so its content script can provide the Gmail integration. It may inspect page text and DOM to find selected text or supported Chrypt markers and place controls. It does not use this access to build a browsing history or send page contents to a remote server.</p>
+      <ul>
+        <li><strong>Context menus:</strong> provide enChrypt/deChrypt actions for selected text.</li>
+        <li><strong>Scripting:</strong> injects the extension content script into a tab when needed to handle an action.</li>
+        <li><strong>Storage:</strong> stores local preferences, optional history, and counters.</li>
+        <li><strong>Notifications:</strong> may display a local Chrome notification when an action cannot run on a restricted browser page.</li>
+      </ul>
+
+      <h2>Network requests and third parties</h2>
+      <p>The extension does not include an application server or analytics endpoint and does not intentionally transmit processed content or passphrases to third parties. The extension uses browser-provided APIs. Chrome Web Store, browser synchronization, or other services you independently use are governed by their own privacy terms. This informational site contains no analytics, advertising, tracking pixels, or third-party scripts.</p>
+
+      <h2>Data retention and deletion</h2>
+      <p>Extension data remains in the browser profile’s local extension storage until you delete it or remove the extension. Use the extension’s settings to disable history, change its retention period, clear history, or delete all extension data. Removing Chrypt may remove its locally stored extension data according to the browser’s behavior; consider exporting anything you want to keep first.</p>
+
+      <h2>Security considerations</h2>
+      <p>Modern formats use AES-256-GCM with keys derived using PBKDF2-SHA256. The security of the result depends on the passphrase and the security of your device and browser profile. Chrypt cannot recover a lost passphrase. History is stored as plaintext, and legacy XOR messages do not provide modern security or tamper detection. No software or storage method can be guaranteed completely secure.</p>
+
+      <h2>Children and changes</h2>
+      <p>Chrypt is a general-purpose utility and is not specifically directed to children. This policy may be updated if the extension’s behavior or applicable requirements change. The current version and effective date will be shown on this page.</p>
+
+      <h2>Contact</h2>
+      <p>For privacy questions or requests, email <a href="mailto:support@chrypt.work.gd">support@chrypt.work.gd</a>.</p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner wrap">
+      <p>© 2026 Chrypt Creators. All rights reserved.</p>
+      <div class="footer-links"><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="LICENSE">License</a></div>
+    </div>
+  </footer>
+</body>
+</html>

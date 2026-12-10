@@ -1,0 +1,9 @@
+# Local dependencies and Wrangler state
+node_modules/
+.wrangler/
+package-lock.json
+
+# Local secrets
+.env
+.env.*
+.dev.vars

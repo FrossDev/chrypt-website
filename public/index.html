@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chrypt is a browser extension for enChrypting and deChrypting text and files locally with a passphrase.">
+  <meta name="theme-color" content="#10182a">
+  <title>Chrypt — private enChryption in your browser</title>
+  <link rel="icon" href="icon48.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="icon48.png" alt="">
+        <span>Chrypt</span>
+      </a>
+      <div class="nav-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner wrap">
+        <div class="eyebrow">Private by design</div>
+        <h1>Your words.<br>Your passphrase.<br>Your browser.</h1>
+        <p>Chrypt helps you enChrypt and deChrypt text and files locally in your browser. No account and no Chrypt server are needed.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#features">Explore Chrypt <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="privacy.html">Read the privacy policy</a>
+        </div>
+        <p class="note" style="margin:18px 0 0">Chrypt does not send your passphrase or content to a Chrypt-operated server.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="features">
+      <div class="section-heading">
+        <div class="eyebrow" style="color:#5263bd">A practical browser tool</div>
+        <h2>Strong enChryption, right where you work.</h2>
+        <p>Use the extension popup for text and files, or select text on a page and use Chrypt’s page actions.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="number">01</div>
+          <h3>Text and files</h3>
+          <p>EnChrypt or deChrypt pasted text and supported files with a passphrase. Modern formats use AES-256-GCM with a PBKDF2-SHA256-derived key.</p>
+        </article>
+        <article class="card">
+          <div class="number">02</div>
+          <h3>On-page actions</h3>
+          <p>Use the context menu, keyboard shortcuts, or optional selection pill to work with text you choose on a webpage.</p>
+        </article>
+        <article class="card">
+          <div class="number">03</div>
+          <h3>Re-enChrypt and batch</h3>
+          <p>Change a passphrase by re-enChrypting, and process multiple files or a folder from the extension popup.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="how-it-works">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow" style="color:#5263bd">How it works</div>
+          <h2>Encryption happens on your device.</h2>
+        </div>
+        <div>
+          <p>Chrypt performs its cryptographic operations in the browser. The passphrase is used to derive a key and is not saved by the extension. If you enable “Remember on this page,” the passphrase is kept in memory for that page only until the page is closed or refreshed.</p>
+          <p>Optional history stores decrypted text locally in Chrome storage so you can revisit it. You can disable history, set retention, or delete the stored extension data in the settings.</p>
+          <div class="callout"><strong>Keep your passphrase safe.</strong> Chrypt cannot recover it or decrypt your data without it. A passphrase and the encrypted output are both needed to read a message.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="section-heading">
+        <div class="eyebrow" style="color:#5263bd">Know the limits</div>
+        <h2>Designed to be clear about what it does.</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Gmail integration</h3>
+          <p>On Gmail, the extension can enChrypt a message’s subject and body before sending, and offer in-place deChryption for Chrypt-formatted messages. Attachments are not enChrypted by the compose feature.</p>
+        </article>
+        <article class="card">
+          <h3>Local history</h3>
+          <p>Saved deChrypted history is plaintext in browser storage by design. Anyone with access to your browser profile may be able to read it. Turn history off if that is not suitable.</p>
+        </article>
+        <article class="card">
+          <h3>Legacy compatibility</h3>
+          <p>Chrypt can read older formats. The legacy XOR text format is not secure and does not provide tamper detection; use it only when compatibility is necessary.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow" style="color:#5263bd">Policies</div>
+          <h2>Understand the privacy and use terms.</h2>
+        </div>
+        <div>
+          <p>Review how local data is handled, what permissions the extension uses, and the restrictions on using and sharing Chrypt.</p>
+          <div class="actions">
+            <a class="button button-primary" href="privacy.html">Privacy policy</a>
+            <a class="button" style="color:#172033;border-color:#b7c0d0" href="terms.html">Terms of use</a>
+          </div>
+          <p class="small" style="margin-top:16px">The software is also subject to the included <a href="LICENSE">Chrypt License</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner wrap">
+      <p>© 2026 Chrypt Creators. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="LICENSE">License</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
