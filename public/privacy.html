@@ -30,6 +30,7 @@
         <a href="index.html">Home</a>
         <a href="privacy.html" aria-current="page">Privacy</a>
         <a href="terms.html">Terms</a>
+        <a href="reset.html">Reset key</a>
       </div>
     </nav>
   </header>
@@ -42,14 +43,14 @@
       </div>
     </section>
     <article class="prose wrap">
-      <p class="updated"><strong>Effective date:</strong> December 10, 2026</p>
-      <p>Chrypt is designed to perform enChryption and deChryption locally in your browser. The extension does not operate an account system or a Chrypt backend, and it does not send the text, files, or passphrases you process to a Chrypt-operated server.</p>
+      <p class="updated"><strong>Effective date:</strong> December 14, 2026</p>
+      <p>Chrypt performs enChryption and deChryption locally in your browser. Beta licensing uses a separate Chrypt-operated service for key registration, activation, periodic checks, and recovery-password resets. The service does not receive the text, files, or encryption passphrases you process.</p>
 
       <h2>Information processed by the extension</h2>
       <ul>
         <li><strong>Text and files you choose:</strong> processed in the browser when you use an extension action. Text may be passed between the extension’s content script and its service worker to perform cryptographic operations. It is not transmitted to Chrypt servers.</li>
         <li><strong>Passphrases:</strong> used in memory to derive encryption keys. Chrypt does not intentionally save passphrases. If you choose “Remember on this page,” the content script keeps the passphrase in memory for that page; a page reload clears it.</li>
-        <li><strong>Settings:</strong> preferences such as history, retention, passphrase remembering, and other options are stored with <code>chrome.storage.local</code>.</li>
+        <li><strong>Settings and license cache:</strong> preferences, a random extension installation identifier, and a signed activation token with its expiry are stored with <code>chrome.storage.local</code>. The product key and recovery password are not retained there after activation.</li>
         <li><strong>History:</strong> if enabled, deChrypted text is saved in local extension storage in readable form so you can revisit it. The extension supports retention controls and clearing history. Do not enable this if plaintext history is not acceptable on your device.</li>
         <li><strong>Usage counters:</strong> local counters may record counts of successful text/file enChryption and deChryption actions and a last-used timestamp. They are not sent to Chrypt.</li>
       </ul>
@@ -67,10 +68,10 @@
       </ul>
 
       <h2>Network requests and third parties</h2>
-      <p>The extension does not include an application server or analytics endpoint and does not intentionally transmit processed content or passphrases to third parties. The extension uses browser-provided APIs. Chrome Web Store, browser synchronization, or other services you independently use are governed by their own privacy terms. This informational site contains no analytics, advertising, tracking pixels, or third-party scripts.</p>
+      <p>For beta license operations, the extension or reset page sends the product key, recovery password (only during registration, activation, or reset), and a random installation identifier to the Chrypt licensing API hosted by Cloudflare. The API stores a SHA-256 hash of the product key, a salted slow hash of the recovery password, the active installation identifier, and registration/update timestamps. Periodic activation checks send a signed token containing the installation identifier. Cloudflare may process request metadata such as IP address under its own service terms. Chrypt does not intentionally transmit processed content or encryption passphrases. The informational site uses no analytics, advertising, tracking pixels, or unrelated third-party scripts.</p>
 
       <h2>Data retention and deletion</h2>
-      <p>Extension data remains in the browser profile’s local extension storage until you delete it or remove the extension. Use the extension’s settings to disable history, change its retention period, clear history, or delete all extension data. Removing Chrypt may remove its locally stored extension data according to the browser’s behavior; consider exporting anything you want to keep first.</p>
+      <p>Extension data remains in the browser profile’s local extension storage until you delete it or remove the extension. A license record and active installation remain on the licensing server until you use the reset page or contact support. Removing the extension does not automatically release its key. Use the website reset form with the product key and recovery password to clear the active installation. Offline activations may remain usable for up to 30 days after reset.</p>
 
       <h2>Security considerations</h2>
       <p>Modern formats use AES-256-GCM with keys derived using PBKDF2-SHA256. The security of the result depends on the passphrase and the security of your device and browser profile. Chrypt cannot recover a lost passphrase. History is stored as plaintext, and legacy XOR messages do not provide modern security or tamper detection. No software or storage method can be guaranteed completely secure.</p>
@@ -85,7 +86,7 @@
   <footer class="footer">
     <div class="footer-inner wrap">
       <p>© 2026 Chrypt Creators. All rights reserved.</p>
-      <div class="footer-links"><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="LICENSE">License</a></div>
+      <div class="footer-links"><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="reset.html">Reset key</a><a href="LICENSE">License</a></div>
     </div>
   </footer>
   <script src="scroll-reveal.js" defer></script>

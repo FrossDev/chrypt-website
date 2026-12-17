@@ -2,16 +2,26 @@
 
 Copyright (c) 2026 Chrypt Creators. All rights reserved.
 
-**Personal-use permission.** You may download, install, run, and modify the files in this repository **for your own personal, non-commercial use** on machines you own or control. You may make private modifications for your own use and you are not required to share those changes.
+## Limited permission
 
-**Restrictions.** You may not, in any form, for any reason, commercial or otherwise:
+Subject to these terms, Chrypt Creators grants you a personal, revocable, non-transferable, non-sublicensable permission to download, install, and run an unmodified copy of Chrypt for your own use. This permission does not include permission to modify, adapt, translate, create derivative works from, or distribute the files or software.
 
-1. **Resell, redistribute, sublicense, lease, rent, or otherwise transfer** the files, the extension, or any derivative work, in whole or in part, to any third party.
-2. **Modify and then distribute or publish** the files or any derivative work — including, but not limited to, uploading to extension stores, code repositories, or sharing modified copies with others.
-3. **Remove, alter, or obscure** any copyright, license, or attribution notice contained in the files.
-4. **Use the files or their contents to create a competing product or service**, or to train, fine-tune, or evaluate a machine-learning model.
-5. **Reverse engineer, decompile, or disassemble** any compiled or bundled portion of the files, except as expressly permitted by applicable law.
+## Restrictions
 
-**No warranty.** The files are provided "AS IS," without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and non-infringement. In no event shall the authors be liable for any claim, damages, or other liability arising from, out of, or in connection with the files or the use or other dealings in the files.
+You may not, except to the extent a restriction is prohibited by applicable law:
 
-**Termination.** Any violation of this license automatically terminates your permission to use the files. Upon termination, you must destroy all copies of the files in your possession.
+1. Modify, adapt, translate, or create derivative works from any Chrypt file or software.
+2. Resell, redistribute, sublicense, lease, rent, transfer, or share Chrypt or any part of it.
+3. Remove, alter, or obscure copyright, license, or attribution notices.
+4. Use Chrypt or its contents to create a competing product or service, or to train, fine-tune, or evaluate a machine-learning model.
+5. Reverse engineer, decompile, or disassemble compiled or bundled portions.
+
+No term here limits rights that applicable law does not permit the copyright holder to restrict. This license does not promise that technical measures will prevent modification.
+
+## No warranty
+
+Chrypt is provided "AS IS," without warranties of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement. To the maximum extent permitted by law, the authors are not liable for claims, damages, or other liability arising from Chrypt or its use.
+
+## Termination
+
+This permission automatically terminates if you violate this license. Upon termination, you must stop using Chrypt and destroy copies in your possession, to the extent permitted by applicable law.

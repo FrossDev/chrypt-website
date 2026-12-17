@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reset a Chrypt beta license after reinstalling the extension.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070c17">
+  <title>Reset Beta License — Chrypt</title>
+  <link rel="canonical" href="https://chrypt.work.gd/reset.html">
+  <link rel="icon" href="icon48.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .license-form { width: min(560px, calc(100% - 40px)); margin: 52px auto 90px; }
+    .license-form label { display: block; margin: 18px 0 6px; font-weight: 700; }
+    .license-form input { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+    .license-form button { margin-top: 18px; border: 0; cursor: pointer; }
+    #reset-status { min-height: 1.5em; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-mark" src="icon48.png" alt=""><span>Chrypt</span></a>
+      <div class="nav-links"><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    </nav>
+  </header>
+  <main class="license-form">
+    <div class="eyebrow" style="color:#5263bd">Beta support</div>
+    <h1 style="font-size:clamp(2.4rem,7vw,4rem)">Reset your license</h1>
+    <p>Use this if you removed Chrypt or lost its browser data. This releases the current installation so you can activate the same key again. An old offline installation may continue working until its 30-day activation expires.</p>
+    <form id="reset-form">
+      <label for="product-key">Product key</label>
+      <input id="product-key" name="key" required autocomplete="off" spellcheck="false">
+      <label for="recovery-password">Recovery password</label>
+      <input id="recovery-password" name="password" type="password" required autocomplete="current-password">
+      <button class="button button-primary" type="submit">Reset license</button>
+    </form>
+    <p id="reset-status" role="status" aria-live="polite"></p>
+    <p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a></p>
+  </main>
+  <footer class="footer"><div class="footer-inner wrap"><p>© 2026 Chrypt Creators. All rights reserved.</p><div class="footer-links"><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div></footer>
+  <script src="reset.js" defer></script>
+</body>
+</html>
