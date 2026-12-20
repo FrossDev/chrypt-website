@@ -64,6 +64,12 @@ a:hover { color: #172b82; }
   font-weight: 650;
 }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink); }
+.account-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.account-actions [aria-pressed="true"] { border-color: var(--mint); color: var(--ink); }
+.license-form [hidden] { display: none !important; }
+#account-recovery-result { margin-block: 28px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; }
+#account-issued-recovery { font-family: monospace; }
+#account-session { margin-bottom: 28px; }
 .hero {
   overflow: hidden;
   background:

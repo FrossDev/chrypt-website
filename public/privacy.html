@@ -20,19 +20,19 @@
   <meta name="twitter:title" content="Privacy Policy — Chrypt">
   <meta name="twitter:description" content="How Chrypt handles passphrases, selected text, Gmail messages, optional local history, and browser data.">
   <meta name="twitter:image" content="https://chrypt.work.gd/images/extension-overview.png">
-  <link rel="stylesheet" href="styles.css?v=20261220b">
+  <link rel="stylesheet" href="styles.css?v=20261220c">
 </head>
 <body>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="index.html?v=20261220b"><img class="brand-mark" src="icon48.png" alt=""><span>Chrypt</span></a>
+      <a class="brand" href="index.html?v=20261220c"><img class="brand-mark" src="icon48.png" alt=""><span>Chrypt</span></a>
       <div class="nav-links">
-        <a href="index.html?v=20261220b">Home</a>
-        <a href="privacy.html?v=20261220b" aria-current="page">Privacy</a>
-        <a href="terms.html?v=20261220b">Terms</a>
+        <a href="index.html?v=20261220c">Home</a>
+        <a href="privacy.html?v=20261220c" aria-current="page">Privacy</a>
+        <a href="terms.html?v=20261220c">Terms</a>
         <a href="https://chromewebstore.google.com/detail/chrypt/nckjmdcjpeohfgobghkmcmellbpiknni">Chrome Web Store</a>
-        <a href="beta.html?v=20261220b">Free beta key</a>
-        <a href="reset.html?v=20261220b">Reset key</a>
+        <a href="beta.html?v=20261220c">Free beta key</a>
+        <a href="reset.html?v=20261220c">Reset key</a>
       </div>
     </nav>
   </header>
@@ -59,7 +59,10 @@
       </ul>
 
       <h2>Free beta keys</h2>
-      <p>To issue one free beta key per retained browser profile, the website stores a random identifier in its chryptBetaBrowser cookie and local storage. Free keys are claimed and retrieved only on this website. The extension activates a key you enter and does not read website cookies. The licensing service stores a hash of this identifier linked to a license, along with the existing salted recovery-password hash. Keys are derived using a server-only issuance secret; raw free product keys and recovery passwords are not retained in the claim database. Claiming or retrieving a key requires the recovery password. Clearing all identifiers, private browsing, or another browser profile can bypass this browser-level limit; it is not a hardware identity or fingerprint.</p>
+      <p>A website account is required to claim or retrieve a free beta key. Cloudflare D1 stores a unique username, random account ID, salted password hash protected with a separate server secret, hashed account recovery code, and creation timestamp. No email address is collected or verified. Accounts receive one key each; signing into the same account in another browser returns its existing key. The extension activates a key you enter and does not read website cookies or use your account password.</p>
+      <p>Login creates a random session token, stored in this website tab's session storage for up to 12 hours. Only a hash of that token is stored on the server with the account ID and expiry. Logging out revokes the session; account recovery rotates the recovery code and revokes all prior sessions. Account passwords, recovery codes, and key recovery passwords are not intentionally stored in browser storage.</p>
+      <p>The website also retains a random browser identifier in its chryptBetaBrowser cookie for up to 180 days and in local storage. Its hash links the original browser claim to a license and helps prevent another account claiming an additional key from the same retained browser identity. Account ownership survives clearing browser data. Different accounts and browser profiles can still bypass this allowance; it is not a hardware identity or fingerprint. Legacy beta keys can be linked to an account using the original key and its recovery password.</p>
+      <p>The licensing service stores product-key hashes and salted recovery-password hashes. Free product keys are reproduced with a server-only issuance secret, rather than stored in readable form. Authentication rate limits temporarily store hashed IP-address and username buckets, attempt counts, and expiry times. Expired sessions and rate-limit records are pruned on successful sign-in.</p>
 
       <h2>Gmail</h2>
       <p>When used on Gmail, Chrypt adds controls to compose and read views. The compose action enChrypts the subject and message body before the user sends them; files chosen through Gmail’s paperclip while enChrypt email is selected are encrypted locally with the same passphrase before upload to Gmail. The read action detects Chrypt-formatted text and can deChrypt the subject and body in place after the user enters a passphrase. This processing takes place in the browser and uses the extension’s granted page access.</p>
@@ -80,7 +83,7 @@
       <p>For beta license operations, the website or extension sends the product key, recovery password (only during free-key claim/retrieval, registration, activation, or reset), and a random installation identifier to the Chrypt licensing API hosted by Cloudflare. The API stores a SHA-256 hash of the product key, a salted slow hash of the recovery password, the active installation identifier, and registration/update timestamps. Periodic activation checks send a signed token containing the installation identifier. Cloudflare may process request metadata such as IP address under its own service terms. Chrypt does not send processed content or encryption passphrases to the licensing service. Gmail uploads and sends encrypted drafts and attachments through its normal service when you choose to use those actions. The informational site uses no analytics, advertising, tracking pixels, or unrelated third-party scripts.</p>
 
       <h2>Data retention and deletion</h2>
-      <p>Extension data remains in the browser profile’s local extension storage until you delete it or remove the extension. A license record and active installation remain on the licensing server until you use the reset page or contact support. Removing the extension does not automatically release its key. Use the website reset form with the product key and recovery password to clear the active installation. Offline activations may remain usable for up to 30 days after reset.</p>
+      <p>Extension data remains in the browser profile’s local extension storage until you delete it or remove the extension. Account and license records remain on the licensing server unless deleted through a support request. Reset key releases the active installation; it does not delete the account, license, or one-key allowance. Removing the extension does not automatically release its key. Use the website reset form with the product key and recovery password to clear the active installation. Offline activations may remain usable for up to 30 days after reset.</p>
 
       <h2>Security considerations</h2>
       <p>Modern formats use AES-256-GCM with keys derived using PBKDF2-SHA256. The security of the result depends on the passphrase and the security of your device and browser profile. Chrypt cannot recover a lost passphrase. History is stored as plaintext, and legacy XOR messages do not provide modern security or tamper detection. No software or storage method can be guaranteed completely secure.</p>
