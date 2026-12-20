@@ -20,19 +20,19 @@
   <meta name="twitter:title" content="Privacy Policy — Chrypt">
   <meta name="twitter:description" content="How Chrypt handles passphrases, selected text, Gmail messages, optional local history, and browser data.">
   <meta name="twitter:image" content="https://chrypt.work.gd/images/extension-overview.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261220b">
 </head>
 <body>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="index.html"><img class="brand-mark" src="icon48.png" alt=""><span>Chrypt</span></a>
+      <a class="brand" href="index.html?v=20261220b"><img class="brand-mark" src="icon48.png" alt=""><span>Chrypt</span></a>
       <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="privacy.html" aria-current="page">Privacy</a>
-        <a href="terms.html">Terms</a>
+        <a href="index.html?v=20261220b">Home</a>
+        <a href="privacy.html?v=20261220b" aria-current="page">Privacy</a>
+        <a href="terms.html?v=20261220b">Terms</a>
         <a href="https://chromewebstore.google.com/detail/chrypt/nckjmdcjpeohfgobghkmcmellbpiknni">Chrome Web Store</a>
-        <a href="beta.html">Free beta key</a>
-        <a href="reset.html">Reset key</a>
+        <a href="beta.html?v=20261220b">Free beta key</a>
+        <a href="reset.html?v=20261220b">Reset key</a>
       </div>
     </nav>
   </header>
@@ -45,7 +45,7 @@
       </div>
     </section>
     <article class="prose wrap">
-      <p class="updated"><strong>Effective date:</strong> December 14, 2026</p>
+      <p class="updated"><strong>Effective date:</strong> December 20, 2026</p>
       <p>Chrypt performs enChryption and deChryption locally in your browser. Beta licensing uses a separate Chrypt-operated service for key registration, activation, periodic checks, and recovery-password resets. The service does not receive the text, files, or encryption passphrases you process.</p>
 
       <h2>Information processed by the extension</h2>
@@ -53,13 +53,13 @@
         <li><strong>Text and files you choose:</strong> processed in the browser when you use an extension action. Text may be passed between the extension’s content script and its service worker to perform cryptographic operations. It is not transmitted to Chrypt servers.</li>
         <li><strong>File metadata:</strong> filenames and MIME types in encrypted files are authenticated but readable without a passphrase. Avoid sensitive filenames.</li>
         <li><strong>Passphrases:</strong> used in memory to derive encryption keys. Chrypt does not intentionally save passphrases. If you choose “Remember on this page,” the content script keeps the passphrase in memory for that page; a page reload clears it.</li>
-        <li><strong>Settings and license cache:</strong> preferences, a random extension installation identifier, and a signed activation token with its expiry are stored with <code>chrome.storage.local</code>. The recovery password is not retained there after activation. Free-key flows retain only a random browser identifier, not the displayed product key.</li>
+        <li><strong>Settings and license cache:</strong> preferences, a random extension installation identifier, and a signed activation token with its expiry are stored with <code>chrome.storage.local</code>. The recovery password is not retained there after activation. Free beta keys are issued only on the website.</li>
         <li><strong>History:</strong> off by default on new installations. If enabled, deChrypted text is saved in local extension storage in readable form so you can revisit it. The extension supports retention controls and clearing history. Existing saved preferences are preserved. Do not enable this if plaintext history is not acceptable on your device.</li>
         <li><strong>Usage counters:</strong> local counters may record counts of successful text/file enChryption and deChryption actions and a last-used timestamp. They are not sent to Chrypt.</li>
       </ul>
 
       <h2>Free beta keys</h2>
-      <p>To issue one free beta key per retained browser profile, the website stores a random identifier in its chryptBetaBrowser cookie and local storage. The extension reads and refreshes only this website’s beta identifier cookie and keeps a backup identifier in extension storage, so website and extension claims retrieve the same key. The licensing service stores a hash of this identifier linked to a license, along with the existing salted recovery-password hash. Keys are derived using a server-only issuance secret; raw free product keys and recovery passwords are not retained in the claim database. Claiming or retrieving a key requires the recovery password. Clearing all identifiers, private browsing, or another browser profile can bypass this browser-level limit; it is not a hardware identity or fingerprint.</p>
+      <p>To issue one free beta key per retained browser profile, the website stores a random identifier in its chryptBetaBrowser cookie and local storage. Free keys are claimed and retrieved only on this website. The extension activates a key you enter and does not read website cookies. The licensing service stores a hash of this identifier linked to a license, along with the existing salted recovery-password hash. Keys are derived using a server-only issuance secret; raw free product keys and recovery passwords are not retained in the claim database. Claiming or retrieving a key requires the recovery password. Clearing all identifiers, private browsing, or another browser profile can bypass this browser-level limit; it is not a hardware identity or fingerprint.</p>
 
       <h2>Gmail</h2>
       <p>When used on Gmail, Chrypt adds controls to compose and read views. The compose action enChrypts the subject and message body before the user sends them; files chosen through Gmail’s paperclip while enChrypt email is selected are encrypted locally with the same passphrase before upload to Gmail. The read action detects Chrypt-formatted text and can deChrypt the subject and body in place after the user enters a passphrase. This processing takes place in the browser and uses the extension’s granted page access.</p>
@@ -72,13 +72,12 @@
         <li><strong>Context menus:</strong> provide enChrypt/deChrypt actions for selected text.</li>
         <li><strong>Scripting:</strong> injects the extension content script into a tab when needed to handle an action.</li>
         <li><strong>Storage:</strong> stores local preferences, optional history, and counters.</li>
-        <li><strong>Cookies:</strong> reads and refreshes only chrypt.work.gd’s beta identifier cookie to share the free-key allowance with the website.</li>
         <li><strong>Downloads:</strong> saves user-requested decrypted Gmail attachments with their original filenames and MIME types using the browser download manager.</li>
         <li><strong>Notifications:</strong> may display a local Chrome notification when an action cannot run on a restricted browser page.</li>
       </ul>
 
       <h2>Network requests and third parties</h2>
-      <p>For beta license operations, the extension or reset page sends the product key, recovery password (only during free-key claim/retrieval, registration, activation, or reset), and a random installation identifier to the Chrypt licensing API hosted by Cloudflare. The API stores a SHA-256 hash of the product key, a salted slow hash of the recovery password, the active installation identifier, and registration/update timestamps. Periodic activation checks send a signed token containing the installation identifier. Cloudflare may process request metadata such as IP address under its own service terms. Chrypt does not send processed content or encryption passphrases to the licensing service. Gmail uploads and sends encrypted drafts and attachments through its normal service when you choose to use those actions. The informational site uses no analytics, advertising, tracking pixels, or unrelated third-party scripts.</p>
+      <p>For beta license operations, the website or extension sends the product key, recovery password (only during free-key claim/retrieval, registration, activation, or reset), and a random installation identifier to the Chrypt licensing API hosted by Cloudflare. The API stores a SHA-256 hash of the product key, a salted slow hash of the recovery password, the active installation identifier, and registration/update timestamps. Periodic activation checks send a signed token containing the installation identifier. Cloudflare may process request metadata such as IP address under its own service terms. Chrypt does not send processed content or encryption passphrases to the licensing service. Gmail uploads and sends encrypted drafts and attachments through its normal service when you choose to use those actions. The informational site uses no analytics, advertising, tracking pixels, or unrelated third-party scripts.</p>
 
       <h2>Data retention and deletion</h2>
       <p>Extension data remains in the browser profile’s local extension storage until you delete it or remove the extension. A license record and active installation remain on the licensing server until you use the reset page or contact support. Removing the extension does not automatically release its key. Use the website reset form with the product key and recovery password to clear the active installation. Offline activations may remain usable for up to 30 days after reset.</p>

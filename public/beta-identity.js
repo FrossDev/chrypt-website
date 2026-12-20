@@ -1,4 +1,4 @@
-/* First-party identifier shared with the extension through this site's cookie. */
+/* Website-only browser identifier for free beta key claims. */
 (() => {
   "use strict";
   function getBrowserId() {
@@ -15,7 +15,7 @@
       document.cookie = `${name}=${id}; Path=/; Max-Age=${180*86400}; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
       cookieSaved = readCookie() === id;
     } catch {}
-    if (!cookieSaved) throw new Error("Allow cookies for this site before requesting a free beta key, so the website and extension can retrieve the same key.");
+    if (!cookieSaved) throw new Error("Allow cookies for this site before requesting a free beta key, so the website can remember your browser's key.");
     return id;
   }
   globalThis.ChryptBetaIdentity = {getBrowserId};

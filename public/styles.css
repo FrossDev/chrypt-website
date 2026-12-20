@@ -56,7 +56,7 @@ a:hover { color: #172b82; }
   border-radius: 11px;
   box-shadow: 0 5px 14px rgba(16,24,42,.15);
 }
-.nav-links { display: flex; align-items: center; gap: 24px; }
+.nav-links { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 24px; }
 .nav-links a {
   color: var(--muted);
   text-decoration: none;
@@ -437,6 +437,8 @@ a:focus-visible, .button:focus-visible {
 @media (max-width: 600px) {
   .wrap { width: min(100% - 32px, 1120px); }
   .nav { min-height: 66px; gap: 12px; }
+  .nav { flex-direction: column; align-items: flex-start; padding-block: 12px; }
+  .nav-links { justify-content: flex-start; }
   .nav-links { gap: 15px; }
   .nav-links a { font-size: .82rem; }
   .hero-inner { padding-block: 66px 58px; }
