@@ -66,7 +66,7 @@ GitHub Pages supports custom domains when you can add the required DNS record. A
 ## Before publishing
 
 - Verify that `support@chrypt.work.gd` is monitored and “Chrypt Creators” is the intended public publisher name.
-- Verify the privacy policy against the exact extension build and actual data practices. It states that processed content and passphrases are not sent to a Chrypt-operated server, history is plaintext in local extension storage, and Gmail compose does not encrypt attachments.
+- Verify the privacy policy against the exact extension build and actual data practices. It states that processed content and passphrases are not sent to a Chrypt-operated server, history is plaintext in local extension storage, and Gmail attachments selected through Chrypt are encrypted before upload, and attachment-download keys remain only in memory.
 - Keep `public/LICENSE` synchronized with the repository license if it changes.
 
 The website is informational and the legal text is not legal advice. Have counsel review it for your jurisdiction and release.
