@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://chrypt-license.elisha87654321.workers.dev; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://chrypt-license.elisha87654321.workers.dev; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Get a free Chrypt beta product key for one active extension installation, protected by your recovery password.">
   <title>Get a Free Beta Key — Chrypt</title>
@@ -45,7 +45,7 @@
         <button class="button button-secondary" type="button" data-account-mode="signup" aria-pressed="false">Create account</button>
         <button class="button button-secondary" type="button" data-account-mode="recover" aria-pressed="false">Recover account</button>
       </div>
-      <form id="account-form">
+      <form id="account-form" method="post">
         <label for="account-username">Username</label>
         <input id="account-username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9][a-zA-Z0-9._\-]{2,39}" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="username-help">
         <p id="username-help" class="hint">3–40 letters, numbers, dots, underscores or hyphens. Start with a letter or number.</p>
@@ -79,7 +79,7 @@
     <h2>Your product key</h2>
     <p>Choose a key recovery password and keep it with your key. To retrieve an existing key, enter its original recovery password. Signing in from another browser returns the same account's key.</p>
     <p>Already claimed a key before accounts were introduced? Enter it below with its original recovery password to link it to your account.</p>
-    <form id="beta-form">
+    <form id="beta-form" method="post">
       <details>
         <summary>Link an existing beta key</summary>
         <label for="beta-existing-key">Existing beta key (optional)</label>
