@@ -20,19 +20,20 @@
   <meta name="twitter:title" content="Privacy Policy — Chrypt">
   <meta name="twitter:description" content="How Chrypt handles passphrases, selected text, Gmail messages, optional local history, and browser data.">
   <meta name="twitter:image" content="https://chrypt.work.gd/images/extension-overview.png">
-  <link rel="stylesheet" href="styles.css?v=20261220c">
+  <link rel="stylesheet" href="styles.css?v=20261220d">
 </head>
 <body>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="index.html?v=20261220c"><img class="brand-mark" src="icon48.png" alt=""><span>Chrypt</span></a>
+      <a class="brand" href="index.html?v=20261220d"><img class="brand-mark" src="icon48.png" alt=""><span>Chrypt</span></a>
       <div class="nav-links">
-        <a href="index.html?v=20261220c">Home</a>
-        <a href="privacy.html?v=20261220c" aria-current="page">Privacy</a>
-        <a href="terms.html?v=20261220c">Terms</a>
+        <a href="index.html?v=20261220d">Home</a>
+        <a href="privacy.html?v=20261220d" aria-current="page">Privacy</a>
+        <a href="terms.html?v=20261220d">Terms</a>
         <a href="https://chromewebstore.google.com/detail/chrypt/nckjmdcjpeohfgobghkmcmellbpiknni">Chrome Web Store</a>
-        <a href="beta.html?v=20261220c">Free beta key</a>
-        <a href="reset.html?v=20261220c">Reset key</a>
+        <a href="beta.html?v=20261220d">Free beta key</a>
+        <a href="reset.html?v=20261220d">Reset key</a>
+        <a href="account.html?v=20261220d">Account</a>
       </div>
     </nav>
   </header>
@@ -59,10 +60,11 @@
       </ul>
 
       <h2>Free beta keys</h2>
-      <p>A website account is required to claim or retrieve a free beta key. Cloudflare D1 stores a unique username, random account ID, salted password hash protected with a separate server secret, hashed account recovery code, and creation timestamp. No email address is collected or verified. Accounts receive one key each; signing into the same account in another browser returns its existing key. The extension activates a key you enter and does not read website cookies or use your account password.</p>
-      <p>Login creates a random session token, stored in this website tab's session storage for up to 12 hours. Only a hash of that token is stored on the server with the account ID and expiry. Logging out revokes the session; account recovery rotates the recovery code and revokes all prior sessions. Account passwords, recovery codes, and key recovery passwords are not intentionally stored in browser storage.</p>
+      <p>A website account with a verified email address is required to claim or retrieve a free beta key. Cloudflare D1 stores an email address, its normalized uniqueness identifier, verification timestamp, account name, random account ID, salted password hash protected with a separate server secret, hashed account recovery code, and creation timestamp. Each email address can belong to one account. Gmail dot and plus aliases are treated as the same address for this allowance. Accounts receive one key each; signing into the same account in another browser returns its existing key. The extension activates a key you enter and does not read website cookies or use your account password.</p>
+      <p>Login creates a random session token, stored in this website tab's session storage for up to 12 hours. Only a hash of that token is stored on the server with the account ID and expiry. Logging out revokes the session; account recovery rotates the recovery code and revokes all prior sessions. Account passwords, account recovery codes, and key recovery passwords are not intentionally stored in browser storage. Email-action tokens may be held temporarily in tab session storage while you log in or complete a reset.</p>
+      <p>Resend delivers verification and password-reset emails from auth@chrypt.frossdev.us. It receives the recipient address and message, including a one-time link, and may retain delivery information under its service terms. Chrypt stores only hashes of email-action tokens with their purpose, expiry, and use status. Links expire after 30 minutes. Verification requires signing into the account that requested it. Password-reset links let the email owner choose a new account password, verify that address, and revoke older sessions; the product key and its separate recovery password are preserved.</p>
       <p>The website also retains a random browser identifier in its chryptBetaBrowser cookie for up to 180 days and in local storage. Its hash links the original browser claim to a license and helps prevent another account claiming an additional key from the same retained browser identity. Account ownership survives clearing browser data. Different accounts and browser profiles can still bypass this allowance; it is not a hardware identity or fingerprint. Legacy beta keys can be linked to an account using the original key and its recovery password.</p>
-      <p>The licensing service stores product-key hashes and salted recovery-password hashes. Free product keys are reproduced with a server-only issuance secret, rather than stored in readable form. Authentication rate limits temporarily store hashed IP-address and username buckets, attempt counts, and expiry times. Expired sessions and rate-limit records are pruned on successful sign-in.</p>
+      <p>The licensing service stores product-key hashes and salted recovery-password hashes. Free product keys are reproduced with a server-only issuance secret, rather than stored in readable form. Authentication and email rate limits temporarily store hashed IP-address, account, email, and username buckets, attempt counts, and expiry times. Expired sessions, rate-limit records, and email-action tokens are pruned on successful sign-in.</p>
 
       <h2>Gmail</h2>
       <p>When used on Gmail, Chrypt adds controls to compose and read views. The compose action enChrypts the subject and message body before the user sends them; files chosen through Gmail’s paperclip while enChrypt email is selected are encrypted locally with the same passphrase before upload to Gmail. The read action detects Chrypt-formatted text and can deChrypt the subject and body in place after the user enters a passphrase. This processing takes place in the browser and uses the extension’s granted page access.</p>

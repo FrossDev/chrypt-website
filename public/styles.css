@@ -70,6 +70,16 @@ a:hover { color: #172b82; }
 #account-recovery-result { margin-block: 28px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; }
 #account-issued-recovery { font-family: monospace; }
 #account-session { margin-bottom: 28px; }
+.license-form { width: min(600px, calc(100% - 40px)); margin: 52px auto 90px; overflow-wrap: anywhere; }
+.license-form label { display: block; margin: 18px 0 6px; font-weight: 700; }
+.license-form input { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.license-form button { margin-top: 18px; border: 0; cursor: pointer; }
+.license-form button:disabled { opacity: .6; cursor: wait; }
+.license-form details { margin-block: 20px; }
+.license-form summary { cursor: pointer; }
+.recovery-card { margin-block: 28px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; }
+#account-status, #beta-status { min-height: 1.5em; margin-top: 16px; }
+#issued-key, #account-issued-recovery { font-family: monospace; font-size: .95rem; }
 .hero {
   overflow: hidden;
   background:

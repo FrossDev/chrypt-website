@@ -11,7 +11,7 @@
   });
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!ChryptAccount.isLoggedIn()) { status.textContent="Log in before requesting a product key."; return; }
+    if (!ChryptAccount.isVerified()) { document.getElementById("account-status").textContent="Log in and verify your email on the Account page before requesting a product key."; return; }
     const password = document.getElementById("beta-password").value;
     if (password !== document.getElementById("beta-confirm").value) { status.textContent="The recovery passwords do not match."; return; }
     if (password.length < 12 || password.length > 256) {status.textContent="Choose a password between 12 and 256 characters.";return;}
@@ -31,5 +31,8 @@
     const field=document.getElementById("issued-key");
     try {await navigator.clipboard.writeText(field.value);status.textContent="Product key copied.";}
     catch {field.select();status.textContent=document.execCommand("copy") ? "Product key copied." : "Select and copy the product key above.";}
+  });
+  document.addEventListener("visibilitychange",() => {
+    if (document.visibilityState === "visible" && ChryptAccount.isLoggedIn() && !ChryptAccount.isVerified()) ChryptAccount.refresh().catch(error => { document.getElementById("account-status").textContent=error.message; });
   });
 })();

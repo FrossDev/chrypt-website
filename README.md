@@ -35,6 +35,8 @@ After the first push:
 
 ## Publishing future changes from PowerShell
 
+Account, login, signup, verification, password recovery, and beta-key pages are generated from `scripts/render-account-pages.mjs`. Edit those templates, then run `node scripts/render-account-pages.mjs` before previewing. The Pages workflow also runs it before publishing, so all pages keep the same navigation. Shared session handling is in `public/auth.js`; page actions are in `public/account.js`. Configure the Worker email sender before publishing mandatory email verification; see `../license-api/EMAIL_SETUP.md`.
+
 Edit files under `public/`, then run:
 
 ```powershell
