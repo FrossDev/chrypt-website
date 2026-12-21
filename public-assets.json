@@ -1,0 +1,8 @@
+[
+  "index.html", "account.html", "authorize.html", "login.html", "signup.html",
+  "verify-email.html", "forgot-password.html", "reset-password.html",
+  "privacy.html", "terms.html", "install.html", "beta.html", "reset.html",
+  "auth.js", "account.js", "scroll-reveal.js", "styles.css", "icon48.png",
+  "images/privacy-security.jfif", "images/gmail-integration.png", "images/extension-overview.png",
+  "robots.txt", "sitemap.xml", "LICENSE"
+]

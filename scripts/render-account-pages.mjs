@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync,existsSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 
 const root=fileURLToPath(new URL("../public/",import.meta.url));
-const release="20261221a";
+const release="20261221b";
 const store="https://chromewebstore.google.com/detail/chrypt/nckjmdcjpeohfgobghkmcmellbpiknni";
 const accountPages=["account.html","login.html","signup.html","verify-email.html","forgot-password.html","reset-password.html","authorize.html"];
 const links=[["index.html","Home"],["privacy.html","Privacy"],["terms.html","Terms"],[store,"Chrome Web Store"],["account.html","Account"]];
@@ -120,7 +120,7 @@ for(const [page,definition] of Object.entries(definitions)){
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://chrypt.frossdev.us; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, follow">
   <title>${definition.title} — Chrypt</title>
-  <link rel="canonical" href="https://chrypt.work.gd/${page}"><link rel="icon" href="icon48.png" type="image/png">
+  <link rel="canonical" href="https://chrypt.frossdev.us/${page}"><link rel="icon" href="icon48.png" type="image/png">
   <link rel="stylesheet" href="styles.css?v=${release}">
 </head><body data-page="${definition.kind}">
   ${nav(page)}

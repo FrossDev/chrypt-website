@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const API = "https://chrypt.frossdev.us";
+  const API = "https://chrypt.frossdev.us/api";
   const STORAGE_KEY = "chryptAccountSession";
   const messages = {
     invalid_authorization:"This extension login request expired or was already used. Start login again from Chrypt.",

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chrypt.work.gd/sitemap.xml
+Sitemap: https://chrypt.frossdev.us/sitemap.xml
