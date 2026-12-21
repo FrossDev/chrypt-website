@@ -6,6 +6,7 @@
   const pendingKey='chryptPendingEmailAction';
   const status=message=>{$('account-status').textContent=message;};
   let linkToken=null;
+  if(page==='authorize'){const id=new URLSearchParams(location.search).get('request');if(id&&/^[A-Za-z0-9_-]{43}$/.test(id))sessionStorage.setItem('chryptOAuthRequest',id);}
 
   function captureLink(purpose) {
     const supplied=new URLSearchParams(location.hash.slice(1)).get('token');
@@ -32,6 +33,7 @@
   function render() {
     const user=auth.user();
     if(page==='account'){
+      $('resume-extension').hidden=!sessionStorage.getItem('chryptOAuthRequest');
       $('account-email-display').textContent=user?.email||'No email added yet';
       $('resend-verification').disabled=!user?.email;
       if(user?.email)$('account-email').value=user.email;
@@ -67,7 +69,7 @@
   }
   function goAfterLogin() {
     const next=new URLSearchParams(location.search).get('next');
-    const routes={beta:'beta.html',verify:'verify-email.html',account:'account.html'};
+    const routes={beta:'beta.html',verify:'verify-email.html',account:'account.html',authorize:'authorize.html'};
     location.assign(Object.prototype.hasOwnProperty.call(routes,next)?routes[next]:'account.html');
   }
 
@@ -158,6 +160,21 @@
       const field=$('account-issued-recovery');
       try{await navigator.clipboard.writeText(field.value);status('Recovery code copied. Keep it safe.');}
       catch{field.select();status(document.execCommand('copy')?'Recovery code copied.':'Select and copy the recovery code.');}
+    });
+    if($('connect-extension')){
+      $('connect-extension').disabled=!auth.isVerified()||!sessionStorage.getItem('chryptOAuthRequest');
+      $('connect-extension').addEventListener('click',async()=>{
+        const button=$('connect-extension');button.disabled=true;
+        try{
+          const result=await auth.request('account/oauth-authorize',{requestId:sessionStorage.getItem('chryptOAuthRequest'),replaceExisting:$('replace-device').checked});
+          const redirect=new URL(result.redirect_uri);
+          if(!/^https:\/\/[a-p]{32}\.chromiumapp\.org\/chrypt-login\?/.test(redirect.href))throw Error('Invalid extension callback.');
+          sessionStorage.removeItem('chryptOAuthRequest');location.assign(redirect.href);
+        }catch(error){status(error.message);button.disabled=false;}
+      });
+    }
+    if($('disconnect-extension'))$('disconnect-extension').addEventListener('click',async()=>{
+      try{await auth.request('account/extension-disconnect');status('Extension device disconnected.');}catch(error){status(error.message);}
     });
     document.querySelectorAll('[data-submit]').forEach(button=>{button.disabled=false;});
     if(page==='reset-password'&&!linkToken)status('Open your reset link from email, or request a new link.');

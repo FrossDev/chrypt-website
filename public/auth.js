@@ -1,8 +1,10 @@
 (() => {
   "use strict";
-  const API = "https://chrypt-license.elisha87654321.workers.dev";
+  const API = "https://chrypt.frossdev.us";
   const STORAGE_KEY = "chryptAccountSession";
   const messages = {
+    invalid_authorization:"This extension login request expired or was already used. Start login again from Chrypt.",
+    device_in_use:"Your account is connected to another browser. Select Replace another signed-in device to move it here.",
     login_required:"Log in to your account to continue.",
     email_verification_required:"Verify your email address on the Account page before requesting a key.",
     invalid_email:"Enter a valid email address.",

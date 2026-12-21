@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const API = "https://chrypt-license.elisha87654321.workers.dev";
+  const API = "https://chrypt.frossdev.us";
   const form = document.getElementById("reset-form");
   const status = document.getElementById("reset-status");
 

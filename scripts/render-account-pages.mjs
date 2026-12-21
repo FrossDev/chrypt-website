@@ -2,10 +2,10 @@ import {readFileSync,writeFileSync,existsSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 
 const root=fileURLToPath(new URL("../public/",import.meta.url));
-const release="20261220d";
+const release="20261221a";
 const store="https://chromewebstore.google.com/detail/chrypt/nckjmdcjpeohfgobghkmcmellbpiknni";
-const accountPages=["account.html","login.html","signup.html","verify-email.html","forgot-password.html","reset-password.html"];
-const links=[["index.html","Home"],["privacy.html","Privacy"],["terms.html","Terms"],[store,"Chrome Web Store"],["beta.html","Free beta key"],["reset.html","Reset key"],["account.html","Account"]];
+const accountPages=["account.html","login.html","signup.html","verify-email.html","forgot-password.html","reset-password.html","authorize.html"];
+const links=[["index.html","Home"],["privacy.html","Privacy"],["terms.html","Terms"],[store,"Chrome Web Store"],["account.html","Account"]];
 function nav(page){
   const active=accountPages.includes(page)?"account.html":page;
   return `<header class="site-header">
@@ -29,6 +29,14 @@ const passwordFields=`<label for="account-password">Password (8–256 characters
   <label for="account-confirm">Confirm password</label>
   <input id="account-confirm" type="password" required minlength="8" maxlength="256" autocomplete="new-password">`;
 const definitions={
+  "authorize.html":{kind:"authorize",title:"Connect Chrypt",intro:"Log in to connect your Chrypt account to this browser extension.",content:`
+    <p data-logged-out><a class="button button-primary" href="login.html?next=authorize">Log in to continue</a></p>
+    <section data-logged-in hidden><p>Continue as <strong data-account-name></strong>.</p>
+      <p data-unverified-only><a href="account.html">Verify your email address in Account settings first</a>.</p>
+      <div data-verified-only hidden><p>This lets the Chrypt extension use your account on this browser. Your password stays on this website.</p>
+      <label><input id="replace-device" type="checkbox" style="width:auto"> Replace another signed-in device, if needed</label>
+      <button id="connect-extension" class="button button-primary" type="button" disabled>Connect extension</button></div>
+    </section>`},
   "login.html":{kind:"login",title:"Log in",intro:"Log in with your email address. Existing accounts can still use their username.",content:`
     <form id="login-form" method="post" data-logged-out>
       <label for="login-identity">Email address or existing username</label>
@@ -54,8 +62,9 @@ const definitions={
     <section data-logged-out><p>Log in to manage your account.</p><p class="account-actions"><a class="button button-primary" href="login.html">Log in</a><a class="button button-secondary" href="signup.html">Create account</a></p></section>
     <section data-logged-in hidden>
       <p>Logged in as <strong data-account-name></strong>.</p>
+      <p id="resume-extension" hidden><a href="authorize.html">Continue extension login</a></p>
       <p>Email: <strong id="account-email-display"></strong></p>
-      <p data-verified-only hidden>Your email address is verified. <a href="beta.html">Get or retrieve your beta key</a>.</p>
+      <p data-verified-only hidden>Your email address is verified. Open the Chrypt extension and choose <strong>Log in to Chrypt</strong> to connect it.</p>
       <div data-unverified-only><p>Verify your email address before requesting a key.</p>
         <button id="resend-verification" class="button button-secondary" type="button">Resend verification email</button>
         <details id="email-enrollment"><summary>Add or correct your unverified email address</summary>
@@ -68,6 +77,7 @@ const definitions={
       </div>
       <p><a href="forgot-password.html">Reset account password</a> · <a href="reset.html">Reset active extension installation</a></p>
       <button id="account-logout" class="button button-secondary" type="button">Log out</button>
+      <button id="disconnect-extension" class="button button-secondary" type="button">Disconnect extension device</button>
     </section>`},
   "verify-email.html":{kind:"verify",title:"Verify your email",intro:"Confirm the email address for your Chrypt account.",content:`
     <p data-logged-out>Log into the account that requested this email, then return here to verify it.</p>
@@ -98,30 +108,7 @@ const definitions={
     </form>
     ${recovery}
     <p><a href="forgot-password.html">Request another reset link</a> · <a href="account.html">Open your account</a></p>`},
-  "beta.html":{kind:"beta",title:"Get your beta key",intro:"One free key per account, with one active extension installation at a time. Log in and verify your email to continue.",content:`
-    <section id="beta-access" data-unverified-only>
-      <p>Your account and email verification are managed on separate account pages.</p>
-      <p class="account-actions" data-logged-out><a class="button button-primary" href="login.html?next=beta">Log in</a><a class="button button-secondary" href="signup.html">Create account</a></p>
-      <p data-logged-in hidden>Your email needs verification. <a href="account.html">Open your account to verify it</a>.</p>
-    </section>
-    <p data-logged-in hidden>Logged in as <strong data-account-name></strong>. <a href="account.html">Account settings</a>.</p>
-    <section id="key-section" data-verified-only hidden aria-label="Claim or retrieve your beta key">
-      <p>Choose a key recovery password. Use the original recovery password to retrieve an existing key.</p>
-      <form id="beta-form" method="post">
-        <details><summary>Link an existing beta key</summary><label for="beta-existing-key">Existing beta key (optional)</label><input id="beta-existing-key" maxlength="80" autocomplete="off" spellcheck="false"></details>
-        <label for="beta-password">Key recovery password (12–256 characters)</label><input id="beta-password" type="password" required minlength="12" maxlength="256" autocomplete="new-password">
-        <label for="beta-confirm">Confirm key recovery password</label><input id="beta-confirm" type="password" required minlength="12" maxlength="256" autocomplete="new-password">
-        <button id="claim-beta" class="button button-primary" type="submit">Get my free beta key</button>
-      </form>
-      <p id="beta-status" role="status" aria-live="polite"></p>
-      <section id="beta-result" hidden aria-label="Your product key">
-        <label for="issued-key">Your registered product key</label><input id="issued-key" readonly autocomplete="off" spellcheck="false">
-        <button id="copy-beta-key" class="button button-secondary" type="button">Copy key</button>
-        <p><a href="${store}">Install Chrypt from the Chrome Web Store</a>, open Settings → Beta license, and activate with this key and its recovery password.</p>
-        <p>Changing installation? <a href="reset.html">Reset the active installation</a> before activating again.</p>
-      </section>
-    </section>
-    <p>Your account keeps the same key across browsers and clearing browser data. Each email address can belong to one account; Gmail dot and plus aliases share that allowance. Different email accounts can still obtain separate keys.</p>`},
+
 };
 
 for(const [page,definition] of Object.entries(definitions)){
@@ -130,7 +117,7 @@ for(const [page,definition] of Object.entries(definitions)){
 <!-- Generated by scripts/render-account-pages.mjs. -->
 <html lang="en"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://chrypt-license.elisha87654321.workers.dev; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://chrypt.frossdev.us; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, follow">
   <title>${definition.title} — Chrypt</title>
   <link rel="canonical" href="https://chrypt.work.gd/${page}"><link rel="icon" href="icon48.png" type="image/png">
@@ -154,7 +141,9 @@ for(const page of ["index.html","privacy.html","terms.html","reset.html"]){
   if(!existsSync(root+page))continue;
   let html=readFileSync(root+page,"utf8");
   html=html.replace(/<header class="site-header">[\s\S]*?<\/header>/,nav(page));
-  html=html.replace(/\?v=20261220[a-z]/g,"?v="+release);
+  html=html.replace(/\?v=2026122[01][a-z]/g,"?v="+release);
   writeFileSync(root+page,html);
 }
 console.log("Rendered account pages, beta page, and consistent shared navigation.");
+
+for(const page of ['beta.html','reset.html']){writeFileSync(root+page,'<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=account.html"><title>Chrypt account</title></head><body><p><a href="account.html">Open your Chrypt account</a></p></body></html>\n');}
