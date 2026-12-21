@@ -45,7 +45,7 @@
     </section>
     <article class="prose wrap">
       <p class="updated"><strong>Effective date:</strong> December 21, 2026</p>
-      <p>Chrypt performs enChryption and deChryption locally in your browser. Beta licensing uses a separate Chrypt-operated service for key registration, activation, periodic checks, and recovery-password resets. The service does not receive the text, files, or encryption passphrases you process.</p>
+      <p>Chrypt performs enChryption and deChryption locally in your browser. A separate Chrypt-operated service manages website accounts, email verification, extension login, session renewal and password recovery. The service does not receive the text, files, or encryption passphrases you process.</p>
 
       <h2>Information processed by the extension</h2>
       <ul>
@@ -79,10 +79,10 @@
       </ul>
 
       <h2>Network requests and third parties</h2>
-      <p>For beta license operations, the website or extension sends the product key, recovery password (only during free-key claim/retrieval, registration, activation, or reset), and a random installation identifier to the Chrypt licensing API hosted by Cloudflare. The API stores a SHA-256 hash of the product key, a salted slow hash of the recovery password, the active installation identifier, and registration/update timestamps. Periodic activation checks send a signed token containing the installation identifier. Cloudflare may process request metadata such as IP address under its own service terms. Chrypt does not send processed content or encryption passphrases to the licensing service. Gmail uploads and sends encrypted drafts and attachments through its normal service when you choose to use those actions. The informational site uses no analytics, advertising, tracking pixels, or unrelated third-party scripts.</p>
+      <p>The website sends account credentials and verification actions to the Cloudflare-hosted API at chrypt.frossdev.us. The extension sends authorization parameters, one-time codes, proof-key verifiers, random installation identifiers and refresh credentials for login and renewal. Older releases may still use the historical product-key protocol. Cloudflare may process request metadata such as IP addresses under its service terms. Chrypt does not send processed content or encryption passphrases to the account service. Gmail uploads and sends encrypted drafts and attachments through its normal service when you choose those actions. The site uses no analytics, advertising, tracking pixels, or unrelated third-party scripts.</p>
 
       <h2>Data retention and deletion</h2>
-      <p>Extension data remains in the browser profile’s local extension storage until you delete it or remove the extension. Account and license records remain on the licensing server unless deleted through a support request. Reset key releases the active installation; it does not delete the account, license, or one-key allowance. Removing the extension does not automatically release its key. Use the website reset form with the product key and recovery password to clear the active installation. Offline activations may remain usable for up to 30 days after reset.</p>
+      <p>Extension data remains in local browser storage until deleted or the extension is removed. Account and historical license records remain on the server unless deleted through a support request. Logging out revokes the extension refresh credential. Account settings can disconnect its device, and password recovery invalidates older extension renewals. These actions do not delete the website account. Already issued signed sessions may remain usable offline until their expiry, up to 30 days.</p>
 
       <h2>Security considerations</h2>
       <p>Modern formats use AES-256-GCM with keys derived using PBKDF2-SHA256. The security of the result depends on the passphrase and the security of your device and browser profile. Chrypt cannot recover a lost passphrase. History is stored as plaintext, and legacy XOR messages do not provide modern security or tamper detection. No software or storage method can be guaranteed completely secure.</p>
